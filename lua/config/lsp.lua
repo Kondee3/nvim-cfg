@@ -29,3 +29,21 @@ lsp_config['phpactor'] = {
     }
 }
 vim.lsp.enable('phpactor')
+
+vim.lsp.config('clangd', {
+    cmd = {
+        -- Wariant A: clangd z ESP-IDF (zalecany)
+        vim.fn.expand('~/.espressif/tools/esp-clangd/esp-21.1.3_20260408/esp-clangd/bin/clangd'),
+        -- Wariant B: systemowy clangd, odkomentuj i zakomentuj powyższe
+    -- 'clangd',
+        '--background-index',
+        '--query-driver=**/.espressif/tools/**/bin/*-gcc,**/.espressif/tools/**/bin/*-g++',
+        '--compile-commands-dir=build.clang',
+        '--clang-tidy=true',
+        '--header-insertion=never'
+    },
+    filetypes = { 'c', 'cpp', 'objc', 'objcpp' },
+    root_markers = { 'sdkconfig', 'CMakeLists.txt', 'compile_commands.json', '.git' }
+})
+
+vim.lsp.enable('clangd')
