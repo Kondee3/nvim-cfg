@@ -24,4 +24,5 @@ opt.termguicolors = true
 opt.scrolloff = 8
 opt.isfname:append "@-@"
 opt.updatetime = 50
-
+opt.conceallevel = 1
+opt.clipboard = "unnamedplus"
